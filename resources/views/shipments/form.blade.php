@@ -1,0 +1,25 @@
+@php($isEdit = isset($shipment))
+<div class="row g-3">
+    <div class="col-md-6 mb-3"><label>Customer *</label><select name="customer_id" class="form-control" required><option value="">Select Customer</option>@foreach($customers as $customer)<option value="{{ $customer->id }}"{{ old('customer_id', $shipment->customer_id ?? '') == $customer->id ? 'selected' : '' }}>{{ $customer->name }} - {{ $customer->phone }}</option> @endforeach</select></div>
+    <div class="col-md-6"><label class="form-label">Shipment Date *</label><input type="date" name="shipment_date" class="form-control" required value="{{ old('shipment_date', $isEdit ? $shipment->shipment_date?->format('Y-m-d') : now()->format('Y-m-d')) }}"></div>
+    <div class="col-12"><h5 class="border-bottom pb-2 mt-2">Sender Details</h5></div>
+    <div class="col-md-6"><label class="form-label">Sender Name *</label><input name="sender_name" class="form-control" required maxlength="150" value="{{ old('sender_name', $shipment->sender_name ?? '') }}"></div>
+    <div class="col-md-6"><label class="form-label">Sender Mobile</label><input name="sender_mobile" class="form-control" maxlength="10" value="{{ old('sender_mobile', $shipment->sender_mobile ?? '') }}"></div>
+    <div class="col-12"><label class="form-label">Sender Address *</label><textarea name="sender_address" class="form-control" rows="2" required>{{ old('sender_address', $shipment->sender_address ?? '') }}</textarea></div>
+    <div class="col-12"><h5 class="border-bottom pb-2 mt-2">Receiver Details</h5></div>
+    <div class="col-md-6"><label class="form-label">Receiver Name *</label><input name="receiver_name" class="form-control" required maxlength="150" value="{{ old('receiver_name', $shipment->receiver_name ?? '') }}"></div>
+    <div class="col-md-6"><label class="form-label">Receiver Mobile *</label><input name="receiver_mobile" class="form-control" required maxlength="10" value="{{ old('receiver_mobile', $shipment->receiver_mobile ?? '') }}"></div>
+    <div class="col-12"><label class="form-label">Receiver Address *</label><textarea name="receiver_address" class="form-control" rows="2" required>{{ old('receiver_address', $shipment->receiver_address ?? '') }}</textarea></div>
+    <div class="col-12"><h5 class="border-bottom pb-2 mt-2">Shipment Details</h5></div>
+    <div class="col-md-6"><label class="form-label">Origin *</label><input name="origin" class="form-control" required value="{{ old('origin', $shipment->origin ?? '') }}"></div>
+    <div class="col-md-6"><label class="form-label">Destination *</label><input name="destination" class="form-control" required value="{{ old('destination', $shipment->destination ?? '') }}"></div>
+    <div class="col-md-6"><label class="form-label">Goods Description</label><textarea name="goods_description" class="form-control" rows="2">{{ old('goods_description', $shipment->goods_description ?? '') }}</textarea></div>
+    <div class="col-md-3"><label class="form-label">Quantity *</label><input type="number" min="1" name="quantity" class="form-control" required value="{{ old('quantity', $shipment->quantity ?? 1) }}"></div>
+    <div class="col-md-3"><label class="form-label">Weight (KG) *</label><input type="number" min="0" step="0.01" name="weight" class="form-control" required value="{{ old('weight', $shipment->weight ?? '0.00') }}"></div>
+    <div class="col-md-4"><label class="form-label">Transport Mode *</label><select name="transport_mode" class="form-select" required>@foreach(['Road','Sea','Air','Rail'] as $value)<option value="{{ $value }}" @selected(old('transport_mode', $shipment->transport_mode ?? 'Road') === $value)>{{ $value }}</option>@endforeach</select></div>
+    <div class="col-md-4"><label class="form-label">Shipping Charges (₹) *</label><input type="number" min="0" step="0.01" name="shipping_charges" class="form-control" required value="{{ old('shipping_charges', $shipment->shipping_charges ?? '0.00') }}"></div>
+    <div class="col-md-4"><label class="form-label">Payment Status *</label><select name="payment_status" class="form-select" required>@foreach(['Unpaid','Partial','Paid'] as $value)<option value="{{ $value }}" @selected(old('payment_status', $shipment->payment_status ?? 'Unpaid') === $value)>{{ $value }}</option>@endforeach</select></div>
+    <div class="col-md-6"><label class="form-label">Shipment Status *</label><select name="status" class="form-select" required>@foreach($statuses as $value)<option value="{{ $value }}" @selected(old('status', $shipment->status ?? 'Pending') === $value)>{{ $value }}</option>@endforeach</select></div>
+    <div class="col-md-6"><label class="form-label">Expected Delivery</label><input type="date" name="expected_delivery" class="form-control" value="{{ old('expected_delivery', $isEdit ? $shipment->expected_delivery?->format('d-m-y') : '') }}"></div>
+</div>
+<div class="mt-4"><button type="submit" class="btn btn-primary">{{ $isEdit ? 'save Shipment' : 'Save Shipment' }}</button> <a href="{{ route('shipments.index') }}" class="btn btn-secondary">Cancel</a></div>
